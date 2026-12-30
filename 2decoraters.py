@@ -14,6 +14,10 @@ def make_upper(func):
         return result
     return wrapper
 
+
+
+#  now greet converts to add_exclaim(make_upper(greet))
+# parameters 
 @add_exclaim
 @make_upper
 def greet(name):
@@ -22,3 +26,15 @@ def greet(name):
 
 output = greet("Rishi")
 print("Final output:", output)
+
+
+
+
+
+# call:   greet("Rishi")
+#           └─► outer_wrapper("Rishi")
+#                 └─► inner_wrapper("Rishi")
+#                       └─► original_greet("Rishi")
+# return:               └─► inner_wrapper (modify)
+#                 └─► outer_wrapper (modify)
+#           └─► final result
