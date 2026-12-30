@@ -1,6 +1,6 @@
 
 
-"""
+
 dictionary = {
     "zebra" : 2,
     "giraffe" : 3,
@@ -34,16 +34,15 @@ funct("zebra")
 
 ###kwargs only 
 
-def funct(*, name):  
-    print(name)
+def funct(posParams, *, name):  
+    print(name , " is a", posParams)
 
 
 # funct(name = "zebra")
-funct("zebra")
+funct("posParam", name = "zebra")
 
 
 
-"""
 
 
 ##mix of kwargs and positional arguments
@@ -57,3 +56,4 @@ object = {
 }
 
 function("zebra", object = object)
+
