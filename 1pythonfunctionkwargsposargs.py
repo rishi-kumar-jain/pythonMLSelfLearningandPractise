@@ -1,5 +1,9 @@
 
+"""
 
+positional args order matters 
+kwargs no matter because it converts into dictionary which is ordered in python 3.7 and above
+"""
 
 dictionary = {
     "zebra" : 2,
@@ -57,3 +61,25 @@ object = {
 
 function("zebra", object = object)
 
+
+
+def my_function(*kids):
+  print(type(kids))
+  print("The youngest child is " + kids[2])
+
+my_function("Emil", "Tobias", "Linus") 
+
+
+
+def my_function(**kid):   #kwargs ---->dictionary
+  print("His last name is " + kid["lname"])
+
+obj = {
+  "lname": "Jain",
+}
+
+my_function(**obj)  #dictionary ---> kwargs 
+
+my_function(fname = "Rishi", lname = "Jain")
+
+print(obj)  # this will unpack the dictionary into keyword arguments
